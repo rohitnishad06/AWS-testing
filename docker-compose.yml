@@ -1,0 +1,6 @@
+services:
+
+  aws-testing:
+    build: ./
+    ports:
+      - 5000:5000
