@@ -8,7 +8,7 @@ const app = express();
 const port = process.env.PORT || 5000;
 
 app.get("/", (req, res) => {
-  res.send("hello Rohit");
+  res.send("hello Rohit. this is ci/cd and aws");
 });
 
 app.get("/good", (req, res) => {
