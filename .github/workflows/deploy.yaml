@@ -1,23 +1,26 @@
-name: deploy to ec2
+name: Deploy to EC2
+
 on:
   push:
     branches:
       - main
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-  
+
     steps:
-      - name: checkout code
-        user: actions/checkout@v7
-      - name: deploy via ssh
-        user: appleboy/ssh-action@v1
-        with: 
-          host: ${{secrets.SSH_HOST}}
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.SSH_HOST }}
           username: ubuntu
-          key: ${{secrets.SSH_KEY}}
+          key: ${{ secrets.SSH_KEY }}
           script: |
-            cd -/AWS-testing
-            git pull
-            sudo docker compose down  
-            sudo docker compose up -d --build 
+            cd ~/AWS-testing
+            git pull origin main
+            sudo docker compose down
+            sudo docker compose up -d --build
